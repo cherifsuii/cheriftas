@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherif Tas | Portfolio</title>
+  <meta name="description" content="Portfolio of Cherif Tas: AI systems, civil-tech tools, product thinking, competitions, research, and visual craft." />
+  
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cherif Tas | Portfolio" />
+  <meta property="og:description" content="Portfolio of Cherif Tas: AI systems, civil-tech tools, product thinking, competitions, and visual craft." />
+  <meta property="og:url" content="https://cheriftas.vercel.app" />
+  <meta property="og:image" content="https://cheriftas.vercel.app/cheriftasdevlogo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cherif Tas | Portfolio" />
+  <meta name="twitter:description" content="Portfolio of Cherif Tas: AI systems, civil-tech tools, product thinking, competitions, and visual craft." />
+  <meta name="twitter:image" content="https://cheriftas.vercel.app/cheriftasdevlogo.png" />
+
+  <!-- Canonical and Robots -->
+  <link rel="canonical" href="https://cheriftas.vercel.app" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&f[]=general-sans@400,500,600,700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="cheriftasdevlogo.png" type="image/png" />
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Dot Section Navigator -->
+  <nav class="dot-nav" id="dot-nav" aria-label="Section navigation"></nav>
+
+  <canvas id="grain" aria-hidden="true"></canvas>
+  <div class="page-glow page-glow--cobalt" aria-hidden="true"></div>
+  <div class="page-glow page-glow--mint" aria-hidden="true"></div>
+  <div class="page-glow page-glow--magenta" aria-hidden="true"></div>
+
+  <header class="topbar" id="nav">
+    <div class="brand-stamp">
+      <img src="icons and other ui/civil engenering hate icon for portfolio.jpg" alt="" class="brand-mark" />
+      <span class="brand-note">portfolio</span>
+      <strong>Cherif Tas</strong>
+    </div>
+    <nav class="nav-dock" aria-label="Primary">
+      <a href="#hero">Start</a>
+      <a href="#archive">Archive</a>
+      <a href="#evidence">Proof</a>
+      <a href="#context">Context</a>
+    </nav>
+    <a class="mail-pill" href="mailto:cheriftasantix@gmail.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+      <span>cheriftasantix@gmail.com</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero reveal" id="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <img src="icons and other ui/arow icon white bg.jpg" alt="" />
+          <span>AI systems, civil-tech tools, product thinking, visual craft</span>
+        </div>
+        <h1>
+          <span>Designing</span>
+          <span class="serif">tools</span>
+          <span>that think</span>
+          <span>like systems.</span>
+        </h1>
+        <p class="hero-lead">
+          I work between public works, AI, web products, startup experiments, and community projects. The thread across all of it is the same: understand the system, simplify the problem, build something useful, and make it visible.
+        </p>
+        <div class="hero-facts">
+          <div class="reveal-child">
+            <img src="icons and other ui/location icon.jpg" alt="" class="fact-icon" />
+            <span class="fact-label">Based in</span>
+            <strong>Ain Defla, Algeria</strong>
+          </div>
+          <div class="reveal-child">
+            <img src="icons and other ui/current role icon.jpg" alt="" class="fact-icon" />
+            <span class="fact-label">Current role</span>
+            <strong>IT Manager, LTP Club</strong>
+          </div>
+          <div class="reveal-child">
+            <img src="icons and other ui/focus on icon.jpg" alt="" class="fact-icon" />
+            <span class="fact-label">Focus</span>
+            <strong>AI, UI/UX, civil-tech</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scene">
+        <div class="shape-slab shape-slab--one"></div>
+        <div class="shape-slab shape-slab--two"></div>
+        <div class="shape-slab shape-slab--three"></div>
+        <figure class="portrait-stage">
+          <img src="cv picture.jpeg" alt="Portrait of Cherif Tas" class="portrait" />
+          <figcaption>Builder, researcher, designer, engineering student.</figcaption>
+        </figure>
+        <div class="toolbelt" aria-label="Core tools">
+          <button class="tool-orbit is-active" data-tool="TypeScript"><svg aria-hidden="true"><use href="#icon-typescript"></use></svg><span>TypeScript</span></button>
+          <button class="tool-orbit" data-tool="Python"><svg aria-hidden="true"><use href="#icon-python"></use></svg><span>Python</span></button>
+          <button class="tool-orbit" data-tool="React"><svg aria-hidden="true"><use href="#icon-react"></use></svg><span>React</span></button>
+          <button class="tool-orbit" data-tool="Figma"><svg aria-hidden="true"><use href="#icon-figma"></use></svg><span>Figma</span></button>
+          <button class="tool-orbit" data-tool="Node.js"><svg aria-hidden="true"><use href="#icon-node"></use></svg><span>Node.js</span></button>
+        </div>
+        <p class="toolbelt-caption" id="toolbelt-caption">TypeScript</p>
+      </div>
+    </section>
+
+    <section class="signal-band reveal" id="signals" aria-label="Signal band">
+      <article class="reveal-child">
+        <img src="icons and other ui/creativity icon.jpg" alt="" />
+        <div>
+          <span class="signal-label">Creative direction</span>
+          <p>Branding, interfaces, motion, layout systems.</p>
+        </div>
+      </article>
+      <article class="reveal-child">
+        <img src="icons and other ui/hardworking icon.jpg" alt="" />
+        <div>
+          <span class="signal-label">Execution</span>
+          <p>React, TypeScript, Python, product delivery.</p>
+        </div>
+      </article>
+      <article class="reveal-child">
+        <img src="icons and other ui/icon casque dingn construction.jpg" alt="" />
+        <div>
+          <span class="signal-label">Engineering context</span>
+          <p>Civil engineering, structural thinking, field reality.</p>
+        </div>
+      </article>
+      <article class="reveal-child">
+        <img src="icons and other ui/certificates icon.jpg" alt="" />
+        <div>
+          <span class="signal-label">Proof layer</span>
+          <p>Hackathons, certificates, bootcamps, public work.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="archive-section reveal" id="archive">
+      <div class="bg-slab bg-slab--a" aria-hidden="true"></div>
+      <div class="bg-slab bg-slab--b" aria-hidden="true"></div>
+      <div class="section-heading">
+        <span class="eyebrow">01 / Archive</span>
+        <h2>Work, grouped so people can actually discover it.</h2>
+      </div>
+      <div class="archive-layout">
+        <div class="archive-list">
+          <div class="archive-group reveal-child">
+            <h3>AI + Civil-Tech</h3>
+            <button class="archive-row is-selected" data-preview-image="logo tascad.png" data-preview-title="TaSCAD" data-preview-meta="Civil-tech / Product" data-preview-copy="Web-based CAD for civil engineering with AI-assisted workflows, structural thinking, and product ambition." data-preview-link="https://tascad.vercel.app/">
+              <span>TaSCAD</span>
+              <small>civil-tech / product</small>
+            </button>
+            <button class="archive-row" data-preview-image="amgeria intel agent.jpg" data-preview-title="Algeria Intel Agent" data-preview-meta="AI / Research agent" data-preview-copy="Research-oriented agent concept focused on structured information gathering and AI-powered analysis." data-preview-link="">
+              <span>Algeria Intel Agent</span>
+              <small>AI / research</small>
+            </button>
+            <button class="archive-row" data-preview-image="bridge chalenge 2.jpg" data-preview-title="3D Bridges" data-preview-meta="Open source / simulation" data-preview-copy="A bridge game and structural playground connecting physical engineering knowledge with digital experimentation." data-preview-link="">
+              <span>3D Bridges</span>
+              <small>open source / simulation</small>
+            </button>
+            <button class="archive-row" data-preview-image="bridge chalenge.jpg" data-preview-title="Bridge Challenge" data-preview-meta="Physical model / engineering" data-preview-copy="Load-tested wooden truss bridge model showing hands-on structural reasoning, not just software fluency." data-preview-link="">
+              <span>Bridge Challenge</span>
+              <small>physical engineering</small>
+            </button>
+          </div>
+
+          <div class="archive-group reveal-child">
+            <h3>Education + Tools</h3>
+            <button class="archive-row" data-preview-image="enstpstudy logo.jpeg" data-preview-title="ENSTP Study" data-preview-meta="Education / real users" data-preview-copy="Study platform used by more than 200 students monthly, built for actual academic utility." data-preview-link="">
+              <span>ENSTP Study</span>
+              <small>education / 200+ users</small>
+            </button>
+            <button class="archive-row" data-preview-image="logo enstp.png" data-preview-title="ENSTP Major Selection Assistant" data-preview-meta="Academic advisor / chatbot" data-preview-copy="Guidance chatbot to help students understand the difference between DIB and DMS pathways." data-preview-link="">
+              <span>Major Selection Assistant</span>
+              <small>chatbot / advising</small>
+            </button>
+            <button class="archive-row" data-preview-image="logo tascad.png" data-preview-title="TaS Systems" data-preview-meta="Startup / SaaS" data-preview-copy="Venture direction built around useful systems, AI-native workflows, and practical product opportunities." data-preview-link="">
+              <span>TaS Systems</span>
+              <small>startup / SaaS</small>
+            </button>
+          </div>
+
+          <div class="archive-group reveal-child">
+            <h3>Client + Brand Work</h3>
+            <button class="archive-row" data-preview-image="cheriftasdevlogo.png" data-preview-title="cheriftasdev" data-preview-meta="Landing pages / branding" data-preview-copy="Creative service focused on conversion-first landing pages, logos, and visual identity work." data-preview-link="">
+              <span>cheriftasdev</span>
+              <small>landing pages / logos / video</small>
+            </button>
+            <button class="archive-row" data-preview-image="ltp logo.jpg" data-preview-title="Logisco" data-preview-meta="Business website" data-preview-copy="Client-facing logistics website designed as a clean and credible digital presence." data-preview-link="https://logisco.vercel.app/">
+              <span>Logisco</span>
+              <small>business website</small>
+            </button>
+            <button class="archive-row" data-preview-image="icons and other ui/ui ux representatif icon.jpg" data-preview-title="Aures Fire Club" data-preview-meta="Restaurant / hospitality" data-preview-copy="Hospitality web presence with stronger visual identity and public-facing clarity." data-preview-link="https://aures-fire-club.vercel.app">
+              <span>Aures Fire Club</span>
+              <small>restaurant / branding</small>
+            </button>
+            <button class="archive-row" data-preview-image="icons and other ui/creativity icon.jpg" data-preview-title="DentAlgérie Signature" data-preview-meta="Premium service website" data-preview-copy="Premium dental cabinet concept focused on brand positioning and elevated presentation." data-preview-link="">
+              <span>DentAlgérie Signature</span>
+              <small>premium service site</small>
+            </button>
+          </div>
+        </div>
+
+        <aside class="archive-preview">
+          <div class="preview-card">
+            <div class="preview-art">
+              <img src="logo tascad.png" alt="" id="preview-image" />
+            </div>
+            <div class="preview-copy">
+              <span class="preview-meta" id="preview-meta">Civil-tech / Product</span>
+              <h3 id="preview-title">TaSCAD</h3>
+              <p id="preview-copy">Web-based CAD for civil engineering with AI-assisted workflows, structural thinking, and product ambition.</p>
+              <a id="preview-link" href="https://tascad.vercel.app/" target="_blank" rel="noreferrer">Open reference</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="evidence">
+      <div class="bg-slab bg-slab--c" aria-hidden="true"></div>
+      <div class="bg-slab bg-slab--d" aria-hidden="true"></div>
+      <div class="section-heading reveal">
+        <span class="eyebrow">02 / Proof</span>
+        <h2>Evidence, not decoration.</h2>
+      </div>
+
+      <div class="evidence-wall">
+        <figure class="evidence-tile evidence-tile--tall reveal-child"><img src="me and gradient white black  orange back.png" alt="Venture building championship portrait" /><figcaption>Venture Building Championship 2025</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="bootcamp me and team petching.jpg" alt="Pitching in bootcamp" /><figcaption>Pitching in front of a room.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="picture of me working in incubator with pc.jpg" alt="Working in incubator" /><figcaption>Working in incubator spaces.</figcaption></figure>
+        <figure class="evidence-tile evidence-tile--wide reveal-child"><img src="me and team in bootcamp.jpg" alt="Bootcamp team" /><figcaption>Catalyst Bootcamp, Algiers.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="climate change me standing with important ceos.jpg" alt="Climate event discussion" /><figcaption>Talking with senior academics.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="me and italian lady climate change.jpg" alt="Networking at climate event" /><figcaption>International academic context.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="picture of us being the winner team in deepminds comptition.jpg" alt="Deepminds team" /><figcaption>DeepMinds competition team.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="the trophy i got for bieng in 4th place of ai hackathon.jpg" alt="AI hackathon trophy" /><figcaption>4th place AI hackathon trophy.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="boisement.jpg" alt="Tree planting with ENSTP" /><figcaption>Fieldwork with ENSTP crew.</figcaption></figure>
+        <figure class="evidence-tile reveal-child"><img src="iftar.jpg" alt="Community iftar" /><figcaption>Community and belonging.</figcaption></figure>
+      </div>
+
+      <!-- Recognition Carousel -->
+      <div class="credentials-section reveal">
+        <h3 class="credentials-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-3 1 3-6M12 15l3 6-1-4 3 1-3-6"/><circle cx="12" cy="9" r="6"/></svg>
+          Recognition Shelf
+        </h3>
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="cert-carousel">
+            <a href="gemini certified student for agi certification.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="gemini certified student for agi certification.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>Google Gemini Certified</strong>
+                <span>AI / AGI Foundations</span>
+              </div>
+            </a>
+            <a href="cybersecurity certifficatio,.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="cybersecurity certifficatio,.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>GSDC Cyber Security</strong>
+                <span>Security Fundamentals</span>
+              </div>
+            </a>
+            <a href="icip certificate.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="icip certificate.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>OPSWAT ICIP</strong>
+                <span>Critical Infrastructure</span>
+              </div>
+            </a>
+            <a href="certificate of appreciation by catalyst for participating in bootcamp.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="certificate of appreciation by catalyst for participating in bootcamp.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>Bootcamp Recognition</strong>
+                <span>Catalyst / Entrepreneurship</span>
+              </div>
+            </a>
+            <a href="certificate of participation in ai hackathon.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="certificate of participation in ai hackathon.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>AI Hackathon</strong>
+                <span>4th Place Finish</span>
+              </div>
+            </a>
+            <a href="certificate of achivment from indjaz aldjazair about project managment.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="certificate of achivment from indjaz aldjazair about project managment.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>Project Management</strong>
+                <span>Injaz El Djazair</span>
+              </div>
+            </a>
+            <a href="how to do a bmc certificate.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="how to do a bmc certificate.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>BMC Workshop</strong>
+                <span>Business Model Canvas</span>
+              </div>
+            </a>
+            <a href="how todo a pu=itch deck certificatio,.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="how todo a pu=itch deck certificatio,.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>Pitch Deck Workshop</strong>
+                <span>Startup Presentation</span>
+              </div>
+            </a>
+            <a href="organization and participation in green chemistry and suistnibailty day.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="organization and participation in green chemistry and suistnibailty day.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>Green Chemistry Organizer</strong>
+                <span>Sustainability Event</span>
+              </div>
+            </a>
+            <a href="deempminds compition badge.jpg" target="_blank" rel="noreferrer" class="cert-card reveal-child">
+              <div class="cert-card__image"><img src="deempminds compition badge.jpg" alt="" /></div>
+              <div class="cert-card__info">
+                <strong>DeepMinds Badge</strong>
+                <span>AI Competition</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Certificates -->
+      <div class="credentials-section reveal">
+        <h3 class="credentials-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Document Shelf
+        </h3>
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="doc-carousel">
+            <a href="ai for beginer certifcate from HP.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>AI for Beginners</strong>
+              <span>HP / AI Foundations</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+            <a href="certifctae from stearwaver about matlab.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>MATLAB</strong>
+              <span>Technical Computing</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+            <a href="indjaz aldjazair project managment cert.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>Project Management</strong>
+              <span>Injaz El Djazair</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+            <a href="medical education u know fast medicals.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>Medical Education</strong>
+              <span>Cross-domain Learning</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+            <a href="propabilit and stat for machine learning cert.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>Probability & Statistics</strong>
+              <span>ML Foundations</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+            <a href="university of michigen certficate about probleme solving.pdf" target="_blank" rel="noreferrer" class="doc-card reveal-child">
+              <div class="doc-card__badge">PDF</div>
+              <strong>Problem Solving</strong>
+              <span>University of Michigan</span>
+              <div class="doc-card__arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="context-section reveal" id="context">
+      <div class="bg-slab bg-slab--e" aria-hidden="true"></div>
+      <div class="bg-slab bg-slab--f" aria-hidden="true"></div>
+      <div class="section-heading">
+        <span class="eyebrow">03 / Context</span>
+        <h2>The context behind the work.</h2>
+      </div>
+      <div class="context-grid">
+        <article class="context-card reveal-child">
+          <h3>Education</h3>
+          <div class="context-row"><img src="logo djilali bonaama university.jpg" alt="" /><div><strong>Djilali Bounaama University</strong><p>Computer Science / 2022 - 2023</p></div></div>
+          <div class="context-row"><img src="logo enstp.png" alt="" /><div><strong>ENSTP</strong><p>Civil Engineering / 2023 - present</p></div></div>
+        </article>
+        <article class="context-card reveal-child">
+          <h3>Roles & writing</h3>
+          <div class="context-row"><img src="ltp logo.jpg" alt="" /><div><strong>IT Manager, LTP Club</strong><p>Leader Travaux Publics</p></div></div>
+          <a class="writing-link" href="https://www.linkedin.com/posts/cherif-tas-7504b8319_fine-tuning-ai-for-construction-activity-7382704693598306305-Nvvj" target="_blank" rel="noreferrer">Fine-Tuning AI for Construction</a>
+          <a class="writing-link" href="https://www.linkedin.com/posts/cherif-tas-7504b8319_the-research-activity-7309598938880229378-3tto" target="_blank" rel="noreferrer">DIB vs DMS at ENSTP</a>
+          <span class="writing-link writing-link--static">بين ضفاف الوعي و الجنون</span>
+        </article>
+        <article class="context-card reveal-child">
+          <h3>Languages</h3>
+          <div class="lang-line"><span>Arabic</span><div class="lang-track"><div class="lang-fill" style="--w:100%"></div></div><span>Native</span></div>
+          <div class="lang-line"><span>English</span><div class="lang-track"><div class="lang-fill" style="--w:75%"></div></div><span>B2</span></div>
+          <div class="lang-line"><span>French</span><div class="lang-track"><div class="lang-fill" style="--w:60%"></div></div><span>B1</span></div>
+          <div class="lang-line"><span>German</span><div class="lang-track"><div class="lang-fill" style="--w:20%"></div></div><span>A1</span></div>
+        </article>
+      </div>
+      <article class="manifesto-card reveal">
+        <p>I move between code, construction, and community without treating them as separate worlds. The same instinct appears in all three: understand the system, simplify the problem, build something useful, and make it visible.</p>
+        <p>That is why this portfolio is not only a project list. It is an archive of products, experiments, public proof, learning paths, and real moments.</p>
+      </article>
+    </section>
+
+    <section class="contact-section reveal" id="contact">
+      <div class="contact-video">
+        <video autoplay muted loop playsinline>
+          <source src="icons and other ui/video 6 sec working on pc 2.5 d.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="contact-copy">
+        <span class="eyebrow">04 / Contact</span>
+        <h2>Let's build something that actually matters.</h2>
+        <div class="contact-meta">
+          <a href="mailto:cheriftasantix@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            cheriftasantix@gmail.com
+          </a>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +213 562 268 493
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ain Defla, Algeria
+          </span>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/cherif-tas-7504b8319" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8 8h3.83v2.19h.05C12.41 9.21 14.28 8 16.94 8 22.08 8 23 11.27 23 15.52V24h-4v-7.39c0-1.76-.03-4.02-2.45-4.02-2.46 0-2.84 1.92-2.84 3.9V24h-4z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/cherifsuii" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.09 3.29 9.41 7.86 10.94.58.1.79-.25.79-.56 0-.28-.01-1.03-.02-2.02-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.29-5.25-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.19A11.08 11.08 0 0 1 12 6.1c.98 0 1.97.13 2.89.38 2.2-1.5 3.17-1.19 3.17-1.19.63 1.58.23 2.75.11 3.04.74.81 1.19 1.85 1.19 3.12 0 4.46-2.69 5.44-5.26 5.73.41.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.2.67.8.56A11.53 11.53 0 0 0 23.5 12C23.5 5.66 18.34.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.kaggle.com/cheriftasantix" target="_blank" rel="noreferrer" aria-label="Kaggle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.78 0A1.28 1.28 0 0 0 6.5 1.28v21.44a1.28 1.28 0 1 0 2.56 0v-6.63l2.3-2.22 3.9 7.76c.23.46.7.75 1.22.75h1.95a1.28 1.28 0 0 0 1.15-1.84l-4.7-9.35 4.54-4.37A1.28 1.28 0 0 0 18.54 4h-2.46c-.32 0-.62.12-.86.33L9.06 10.3V1.28A1.28 1.28 0 0 0 7.78 0z"/></svg>
+            <span>Kaggle</span>
+          </a>
+          <a href="https://youtu.be/wN8hWqIHMtI" target="_blank" rel="noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.39.58A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12c1.86.58 9.39.58 9.39.58s7.53 0 9.39-.58a3 3 0 0 0 2.11-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.59V8.41L15.82 12 9.6 15.59z"/></svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline SVG Icons for tech tools -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-typescript" viewBox="0 0 24 24"><path fill="#3178C6" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.37.156.52.104.151.252.316.443.496.19.18.425.387.704.622.279.235.602.51.969.826.55.48.975.925 1.275 1.335.3.41.508.824.623 1.239.116.416.173.866.173 1.352 0 .657-.123 1.21-.369 1.656-.246.447-.575.817-.987 1.11-.411.295-.893.508-1.445.64a8.52 8.52 0 0 1-1.846.198c-.43 0-.839-.04-1.226-.12a6.473 6.473 0 0 1-1.075-.305v-2.63a8.041 8.041 0 0 0 1.549.537c.518.17 1.074.255 1.67.255.333 0 .624-.03.874-.09.25-.06.467-.147.651-.258.184-.11.329-.243.435-.398a1.023 1.023 0 0 0 .159-.544c0-.252-.076-.471-.228-.656a3.215 3.215 0 0 0-.62-.537 16.367 16.367 0 0 0-.809-.609 18.8 18.8 0 0 1-.779-.652c-.383-.344-.67-.69-.861-1.034a2.722 2.722 0 0 1-.287-1.236c0-.496.092-.931.276-1.305.184-.375.44-.695.769-.962.328-.267.712-.475 1.152-.623.44-.149.916-.223 1.429-.223zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol>
+    <symbol id="icon-python" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.914 0C5.82 0 6.2 2.665 6.2 2.665l.007 2.76h5.814v.828H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.402 3.35-3.402h5.767s3.239.052 3.239-3.131V3.463S18.28 0 11.914 0zM8.708 2.002a1.06 1.06 0 0 1 1.06 1.06 1.06 1.06 0 0 1-1.06 1.06 1.06 1.06 0 0 1-1.06-1.06 1.06 1.06 0 0 1 1.06-1.06z"/><path fill="#FFD43B" d="M12.087 24c6.093 0 5.714-2.665 5.714-2.665l-.007-2.76h-5.814v-.828H20.1S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.402-3.35 3.402H9.45s-3.239-.052-3.239 3.131v5.066S5.72 24 12.087 24zm3.206-2.002a1.06 1.06 0 0 1-1.06-1.06 1.06 1.06 0 0 1 1.06-1.06 1.06 1.06 0 0 1 1.06 1.06 1.06 1.06 0 0 1-1.06 1.06z"/></symbol>
+    <symbol id="icon-react" viewBox="0 0 24 24"><path fill="#61DAFB" d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.236-2.236 2.236 2.236 0 0 1 2.235 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .784-.09 1.106-.275 1.374-.79 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 0 0-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.662-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.132.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87a25.64 25.64 0 0 1-4.412.005 26.64 26.64 0 0 1-1.183-1.86c-.372-.64-.71-1.29-1.018-1.946a25.17 25.17 0 0 1 1.013-1.954c.38-.66.773-1.286 1.18-1.868A25.245 25.245 0 0 1 12 8.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933a25.952 25.952 0 0 0-1.345-2.32zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493a23.966 23.966 0 0 0-1.1-2.98c.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98a23.142 23.142 0 0 0-1.086 2.964c-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39a25.819 25.819 0 0 0 1.341-2.338zm-9.945.02c.22.38.453.764.7 1.15.22.39.444.78.67 1.16-.7-.1-1.37-.235-2.01-.386.18-.63.406-1.282.64-1.924zm8.776 2.03c-.46.468-.91.992-1.36 1.564.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.096-1.345 1.564z"/><circle cx="12" cy="11.996" r="2.15"/></symbol>
+    <symbol id="icon-figma" viewBox="0 0 24 24"><path fill="#0ACF83" d="M8 24c2.208 0 4-1.792 4-4v-4H8c-2.208 0-4 1.792-4 4s1.792 4 4 4z"/><path fill="#A259FF" d="M4 12c0-2.208 1.792-4 4-4h4v8H8c-2.208 0-4-1.792-4-4z"/><path fill="#F24E1E" d="M4 4c0-2.208 1.792-4 4-4h4v8H8C5.792 8 4 6.208 4 4z"/><path fill="#FF7262" d="M12 0h4c2.208 0 4 1.792 4 4s-1.792 4-4 4h-4V0z"/><path fill="#1ABCFE" d="M20 12c0 2.208-1.792 4-4 4s-4-1.792-4-4 1.792-4 4-4 4 1.792 4 4z"/></symbol>
+    <symbol id="icon-node" viewBox="0 0 24 24"><path fill="#339933" d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 0 0 .272 0l8.795-5.076a.277.277 0 0 0 .135-.238V6.921a.283.283 0 0 0-.138-.242l-8.791-5.072a.278.278 0 0 0-.271 0L3.075 6.68a.277.277 0 0 0-.139.241v10.15a.27.27 0 0 0 .139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.111.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675a2.324 2.324 0 0 1-1.141-2.004V6.921c0-.825.439-1.585 1.141-2.002l8.795-5.082a2.366 2.366 0 0 1 2.281 0l8.794 5.082c.706.417 1.14 1.177 1.14 2.002v10.15c0 .825-.434 1.585-1.14 2.002l-8.795 5.078a2.337 2.337 0 0 1-1.139.285z"/></symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
