@@ -1,377 +1,204 @@
 (() => {
-  // ── Grain Canvas ──
-  const canvas = document.getElementById("grain");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = 0, height = 0;
-    const resize = () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; };
-    const draw = () => {
-      const imageData = ctx.createImageData(width, height);
-      const data = imageData.data;
-      for (let i = 0; i < data.length; i += 4) {
-        const v = Math.random() * 255;
-        data[i] = v; data[i + 1] = v; data[i + 2] = v; data[i + 3] = 22;
-      }
-      ctx.putImageData(imageData, 0, 0);
-      requestAnimationFrame(draw);
-    };
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    draw();
-  }
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  // ══════════════════════════════════════════════════
-  // SCROLL PROGRESS BAR
-  // ══════════════════════════════════════════════════
   const progressBar = document.getElementById("scroll-progress");
-  const updateProgress = () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (progressBar) progressBar.style.width = progress + "%";
+  const topbar = document.getElementById("nav");
+  const navToggle = document.getElementById("nav-toggle");
+  const navDock = document.getElementById("primary-nav");
+  const navLinks = Array.from(document.querySelectorAll(".nav-dock a[href^='#']"));
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  let scrollFrame = 0;
+
+  const smoothScrollTo = (targetY, duration = 720) => {
+    if (prefersReducedMotion) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const startY = window.scrollY;
+    const delta = targetY - startY;
+    if (Math.abs(delta) < 2) return;
+
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(progress);
+
+      window.scrollTo(0, startY + delta * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
   };
 
-  // ══════════════════════════════════════════════════
-  // SECTION DOT NAVIGATOR + ACTIVE NAV HIGHLIGHTING
-  // ══════════════════════════════════════════════════
-  const sections = document.querySelectorAll("section[id], .signal-band");
-  const navLinks = document.querySelectorAll(".nav-dock a");
-  const dotNav = document.getElementById("dot-nav");
-  const sectionIds = [];
+  const softlyMarkTarget = (target) => {
+    if (!target || prefersReducedMotion) return;
+    target.classList.remove("is-soft-target");
+    window.requestAnimationFrame(() => {
+      target.classList.add("is-soft-target");
+      window.setTimeout(() => target.classList.remove("is-soft-target"), 900);
+    });
+  };
 
-  sections.forEach((section) => {
-    const id = section.id || "";
-    sectionIds.push(id);
+  const setScrollProgress = () => {
+    if (!progressBar) return;
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+  };
+
+  const setActiveSection = () => {
+    const offset = window.scrollY + window.innerHeight * 0.33;
+    let currentId = sections[0]?.id ?? "";
+
+    sections.forEach((section) => {
+      if (offset >= section.offsetTop) {
+        currentId = section.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${currentId}`);
+    });
+  };
+
+  const handleWindowScroll = () => {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > 18);
+    setScrollProgress();
+    setActiveSection();
+  };
+
+  const queueScrollUpdate = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      handleWindowScroll();
+    });
+  };
+
+  navToggle?.addEventListener("click", () => {
+    const isOpen = navDock?.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
-  // Build dot indicators
-  if (dotNav) {
-    sectionIds.forEach((id, i) => {
-      const dot = document.createElement("button");
-      dot.className = "dot-nav__dot";
-      dot.dataset.section = id;
-      dot.setAttribute("aria-label", id || `Section ${i + 1}`);
-      if (i === 0) dot.classList.add("is-active");
-      dot.addEventListener("click", () => {
-        const target = id ? document.getElementById(id) : sections[i];
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      dotNav.appendChild(dot);
-    });
-  }
-
-  const dots = document.querySelectorAll(".dot-nav__dot");
-
-  const updateActiveSection = () => {
-    const scrollY = window.scrollY + window.innerHeight * 0.35;
-    let currentIdx = 0;
-
-    sections.forEach((section, i) => {
-      if (scrollY >= section.offsetTop) currentIdx = i;
-    });
-
-    // Update dots
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("is-active", i === currentIdx);
-    });
-
-    // Update nav links active state
-    const currentId = sectionIds[currentIdx];
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href")?.replace("#", "");
-      link.classList.toggle("is-active", href === currentId);
-    });
-  };
-
-  // ══════════════════════════════════════════════════
-  // SMOOTH SCROLL FOR NAV LINKS (override default)
-  // ══════════════════════════════════════════════════
   navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
+    link.addEventListener("click", (event) => {
       const href = link.getAttribute("href");
       if (!href) return;
+
       const target = document.querySelector(href);
-      if (target) {
-        const topbarHeight = document.querySelector(".topbar")?.offsetHeight || 0;
-        const targetY = target.getBoundingClientRect().top + window.scrollY - topbarHeight - 20;
-        
-        window.scrollTo({
-          top: targetY,
-          behavior: "smooth"
-        });
-      }
+      if (!target) return;
+
+      event.preventDefault();
+      const topOffset = (topbar?.offsetHeight ?? 0) + 24;
+      const targetY = target.getBoundingClientRect().top + window.scrollY - topOffset;
+      smoothScrollTo(targetY);
+      softlyMarkTarget(target);
+
+      navDock?.classList.remove("is-open");
+      navToggle?.setAttribute("aria-expanded", "false");
     });
   });
 
-  // ══════════════════════════════════════════════════
-  // TOPBAR SCROLL STATE
-  // ══════════════════════════════════════════════════
-  const topbar = document.getElementById("nav");
-  let lastScrollY = 0;
-  const handleScroll = () => {
-    const scrollY = window.scrollY;
-    topbar?.classList.toggle("scrolled", scrollY > 48);
-    
-    // Hide topbar on scroll down, show on scroll up
-    if (scrollY > lastScrollY && scrollY > 200) {
-      topbar?.classList.add("topbar--hidden");
-    } else {
-      topbar?.classList.remove("topbar--hidden");
+  const preview = {
+    image: document.getElementById("preview-image"),
+    kicker: document.getElementById("preview-kicker"),
+    title: document.getElementById("preview-title"),
+    focus: document.getElementById("preview-focus"),
+    copy: document.getElementById("preview-copy"),
+    role: document.getElementById("preview-role"),
+    outcome: document.getElementById("preview-outcome"),
+    status: document.getElementById("preview-status"),
+    link: document.getElementById("preview-link"),
+  };
+
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+
+  const updatePreview = (card) => {
+    if (!card) return;
+
+    projectCards.forEach((item) => item.classList.toggle("is-active", item === card));
+
+    if (preview.image) {
+      preview.image.src = card.dataset.previewImage ?? "";
+      preview.image.alt = `${card.dataset.previewTitle ?? "Project"} preview`;
     }
-    lastScrollY = scrollY;
-    
-    updateProgress();
-    updateActiveSection();
+    if (preview.kicker) preview.kicker.textContent = card.dataset.previewKicker ?? "";
+    if (preview.title) preview.title.textContent = card.dataset.previewTitle ?? "";
+    if (preview.focus) preview.focus.textContent = card.dataset.previewFocus ?? "";
+    if (preview.copy) preview.copy.textContent = card.dataset.previewCopy ?? "";
+    if (preview.role) preview.role.textContent = card.dataset.previewRole ?? "";
+    if (preview.outcome) preview.outcome.textContent = card.dataset.previewOutcome ?? "";
+    if (preview.status) preview.status.textContent = card.dataset.previewStatus ?? "";
+
+    if (preview.link) {
+      const href = card.dataset.previewLink ?? "";
+      const label = card.dataset.previewLinkLabel ?? "";
+
+      if (href) {
+        preview.link.href = href;
+        preview.link.textContent = label || "Open project";
+        preview.link.classList.remove("is-hidden");
+      } else {
+        preview.link.removeAttribute("href");
+        preview.link.classList.add("is-hidden");
+      }
+    }
   };
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  // Initial call
-  handleScroll();
-
-  // ══════════════════════════════════════════════════
-  // TOOL BELT
-  // ══════════════════════════════════════════════════
-  const toolCaption = document.getElementById("toolbelt-caption");
-  const toolButtons = document.querySelectorAll(".tool-orbit");
-  toolButtons.forEach((button) => {
-    const setActiveTool = () => {
-      toolButtons.forEach((item) => item.classList.remove("is-active"));
-      button.classList.add("is-active");
-      if (toolCaption) toolCaption.textContent = button.dataset.tool || "";
-    };
-    button.addEventListener("mouseenter", setActiveTool);
-    button.addEventListener("focus", setActiveTool);
-    button.addEventListener("click", setActiveTool);
+  projectCards.forEach((card) => {
+    const activate = () => updatePreview(card);
+    card.addEventListener("mouseenter", activate);
+    card.addEventListener("focus", activate);
+    card.addEventListener("click", activate);
   });
 
-  // ══════════════════════════════════════════════════
-  // ARCHIVE PREVIEW (with smooth transition)
-  // ══════════════════════════════════════════════════
-  const previewImage = document.getElementById("preview-image");
-  const previewMeta = document.getElementById("preview-meta");
-  const previewTitle = document.getElementById("preview-title");
-  const previewCopy = document.getElementById("preview-copy");
-  const previewLink = document.getElementById("preview-link");
-  const previewCard = document.querySelector(".preview-card");
-  const archiveRows = document.querySelectorAll(".archive-row");
+  document.querySelectorAll(".shelf-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const targetId = button.getAttribute("data-scroll-target");
+      const direction = Number(button.getAttribute("data-direction") ?? "1");
+      if (!targetId) return;
 
-  archiveRows.forEach((row) => {
-    const updatePreview = () => {
-      archiveRows.forEach((item) => item.classList.remove("is-selected"));
-      row.classList.add("is-selected");
+      const target = document.getElementById(targetId);
+      if (!target) return;
 
-      // Add transition class
-      if (previewCard) {
-        previewCard.classList.add("is-switching");
-        setTimeout(() => {
-          if (previewImage) previewImage.src = row.dataset.previewImage || "";
-          if (previewTitle) previewTitle.textContent = row.dataset.previewTitle || "";
-          if (previewMeta) previewMeta.textContent = row.dataset.previewMeta || "";
-          if (previewCopy) previewCopy.textContent = row.dataset.previewCopy || "";
-          if (previewLink) {
-            const url = row.dataset.previewLink || "";
-            if (url) {
-              previewLink.href = url;
-              previewLink.style.display = "inline-flex";
-              previewLink.textContent = "Open reference";
-            } else {
-              previewLink.removeAttribute("href");
-              previewLink.style.display = "none";
-            }
-          }
-          setTimeout(() => previewCard.classList.remove("is-switching"), 50);
-        }, 180);
-      }
-    };
-    row.addEventListener("mouseenter", updatePreview);
-    row.addEventListener("focus", updatePreview);
-    row.addEventListener("click", updatePreview);
-  });
-
-  // ══════════════════════════════════════════════════
-  // LANGUAGE BAR ANIMATION
-  // ══════════════════════════════════════════════════
-  const langObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll(".lang-fill").forEach((bar) => bar.classList.add("animated"));
-        langObserver.unobserve(entry.target);
-      }
+      target.scrollBy({
+        left: direction * Math.min(target.clientWidth * 0.8, 420),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     });
-  }, { threshold: 0.35 });
-
-  document.querySelectorAll(".context-card").forEach((card) => {
-    if (card.querySelector(".lang-track")) langObserver.observe(card);
   });
 
-  // ══════════════════════════════════════════════════
-  // SCROLL-DRIVEN REVEAL ANIMATIONS (Content comes to user)
-  // ══════════════════════════════════════════════════
-  
-  // Main sections: cinematic entrance
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
-
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-  // Staggered children with faster, more dramatic entrance
-  const childObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const parent = entry.target;
-        const children = parent.querySelectorAll(".reveal-child");
-        children.forEach((child, i) => {
-          setTimeout(() => {
-            child.classList.add("is-visible");
-          }, i * 120);
+  const revealNodes = document.querySelectorAll("[data-reveal]");
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
         });
-        childObserver.unobserve(parent);
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -48px 0px",
       }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    );
 
-  document.querySelectorAll(".signal-band, .evidence-wall, .carousel-track, .context-grid, .hero-facts").forEach((el) => {
-    childObserver.observe(el);
-  });
+    revealNodes.forEach((node) => revealObserver.observe(node));
+  } else {
+    revealNodes.forEach((node) => node.classList.add("is-visible"));
+  }
 
-  // Standalone child reveals
-  const standaloneChildObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        standaloneChildObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+  window.addEventListener("scroll", queueScrollUpdate, { passive: true });
+  window.addEventListener("resize", queueScrollUpdate, { passive: true });
 
-  document.querySelectorAll(".archive-group.reveal-child, .context-card.reveal-child, .evidence-tile.reveal-child").forEach((el) => {
-    standaloneChildObserver.observe(el);
-  });
-
-  // ══════════════════════════════════════════════════
-  // PARALLAX ELEMENTS (subtle depth on scroll)
-  // ══════════════════════════════════════════════════
-  const parallaxElements = document.querySelectorAll(".shape-slab, .page-glow");
-  const handleParallax = () => {
-    const scrollY = window.scrollY;
-    parallaxElements.forEach((el, i) => {
-      const speed = 0.03 + (i * 0.015);
-      const yOffset = scrollY * speed;
-      el.style.transform = `translateY(${yOffset}px) ${el.style.transform?.replace(/translateY\([^)]*\)/g, '') || ''}`;
-    });
-  };
-
-  // Use simpler parallax that doesn't fight existing transforms
-  const parallaxShapes = document.querySelectorAll(".shape-slab");
-  const parallaxGlows = document.querySelectorAll(".page-glow");
-  
-  const runParallax = () => {
-    const scrollY = window.scrollY;
-    parallaxShapes.forEach((el, i) => {
-      const speed = 0.04 + (i * 0.02);
-      el.style.setProperty("--parallax-y", `${scrollY * speed}px`);
-    });
-    parallaxGlows.forEach((el, i) => {
-      const speed = 0.02 + (i * 0.01);
-      el.style.setProperty("--parallax-y", `${scrollY * speed}px`);
-    });
-  };
-
-  window.addEventListener("scroll", runParallax, { passive: true });
-
-  // ══════════════════════════════════════════════════
-  // CERTIFICATE CARD TILT EFFECT
-  // ══════════════════════════════════════════════════
-  document.querySelectorAll(".cert-card, .doc-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
-      
-      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.02)`;
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
-
-  // ══════════════════════════════════════════════════
-  // CAROUSEL DRAG SCROLLING (enhanced)
-  // ══════════════════════════════════════════════════
-  document.querySelectorAll(".carousel-track").forEach((track) => {
-    let isDown = false, startX, scrollLeft;
-
-    track.addEventListener("mousedown", (e) => {
-      isDown = true;
-      track.style.cursor = "grabbing";
-      startX = e.pageX - track.offsetLeft;
-      scrollLeft = track.scrollLeft;
-    });
-
-    track.addEventListener("mouseleave", () => { isDown = false; track.style.cursor = "grab"; });
-    track.addEventListener("mouseup", () => { isDown = false; track.style.cursor = "grab"; });
-
-    track.addEventListener("mousemove", (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - track.offsetLeft;
-      const walk = (x - startX) * 1.5;
-      track.scrollLeft = scrollLeft - walk;
-    });
-
-    track.style.cursor = "grab";
-  });
-
-  // ══════════════════════════════════════════════════
-  // SECTION COUNTER ANIMATION
-  // ══════════════════════════════════════════════════
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.count, 10);
-        if (isNaN(target)) return;
-        let current = 0;
-        const step = Math.max(1, Math.ceil(target / 40));
-        const interval = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            current = target;
-            clearInterval(interval);
-          }
-          el.textContent = current + (el.dataset.suffix || "");
-        }, 30);
-        counterObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observe(el));
-
-  // ══════════════════════════════════════════════════
-  // MAGNETIC HOVER on contact links
-  // ══════════════════════════════════════════════════
-  document.querySelectorAll(".contact-links a").forEach((link) => {
-    link.addEventListener("mousemove", (e) => {
-      const rect = link.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      link.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-    });
-    link.addEventListener("mouseleave", () => {
-      link.style.transform = "";
-    });
-  });
+  updatePreview(projectCards[0]);
+  handleWindowScroll();
 })();

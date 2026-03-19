@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherif Tas | Professional Resume</title>
+  <meta name="description" content="Resume of Cherif Tas: AI systems, Civil-tech tools, and product engineering.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&f[]=general-sans@400,500,600,700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --accent: #2563eb; /* Cobalt inspired but subtle for CV */
+      --border: #e5e7eb;
+      --font-sans: 'General Sans', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f3f4f6; /* Outer background to frame the "page" */
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Resume Container (A4 Frame for Screen) */
+    .resume-frame {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: var(--bg);
+      padding: 3rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    /* Print Controls only seen on screen */
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 2rem auto -1rem;
+      padding: 0 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--fg);
+      color: var(--bg);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+
+    /* Layout breakdown */
+    header {
+      border-bottom: 2px solid var(--fg);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 400;
+      line-height: 0.8;
+      letter-spacing: -0.02em;
+    }
+
+    .title-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      font-size: 0.813rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .contact-grid a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-grid a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .summary {
+      font-size: 1.125rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--fg);
+      margin-bottom: 2.5rem;
+      max-width: 90%;
+    }
+
+    /* Grid layout for main content */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar h2 {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.25rem;
+    }
+
+    /* Section content details */
+    .section-item {
+      margin-bottom: 2rem;
+    }
+
+    .section-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.938rem;
+    }
+
+    .item-sub {
+      color: var(--muted);
+      font-size: 0.813rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .item-sub a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .item-desc {
+      font-size: 0.813rem;
+      color: #333;
+      margin-top: 0.5rem;
+      padding-left: 1rem;
+    }
+
+    .item-desc li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Skills pills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.688rem;
+      background: #f3f4f6;
+      padding: 0.125rem 0.375rem;
+      border-radius: 3px;
+    }
+
+    /* Certs list for 2 columns */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .cert-item {
+      font-size: 0.813rem;
+      color: #333;
+    }
+
+    .cert-item strong {
+      display: block;
+      color: var(--fg);
+    }
+
+    /* Print Specifics */
+    @media print {
+      body {
+        background-color: #fff;
+        margin: 0;
+      }
+      .resume-frame {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .controls {
+        display: none !important;
+      }
+      /* Prevent orphans/widows */
+      .section-item {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .resume-frame {
+        padding: 1.5rem;
+        margin: 0;
+        border-radius: 0;
+      }
+      .header-top {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .contact-grid {
+        text-align: left;
+        grid-template-columns: 1fr;
+      }
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .sidebar h2 {
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        padding-top: 0;
+        padding-bottom: 0.25rem;
+        margin-bottom: 0.5rem;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <a href="index.html" class="btn btn-secondary">← Portfolio</a>
+    <button onclick="window.print()" class="btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+
+  <div class="resume-frame">
+    <header>
+      <div class="header-top">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <img src="cv picture.jpeg" alt="Cherif Tas" class="avatar" />
+          <div>
+            <h1>Cherif Tas</h1>
+            <div class="title-sub">AI Systems & Civil Engineering</div>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <span>cheriftasantix@gmail.com</span>
+          <span>+213 562 268 493</span>
+          <a href="https://cheriftas.vercel.app" target="_blank">cheriftas.vercel.app</a>
+          <span>Ain Defla, Algeria</span>
+          <a href="https://linkedin.com/in/cherif-tas-7504b8319" target="_blank">linkedin.com/in/cherif-tas</a>
+          <a href="https://github.com/cherifsuii" target="_blank">github.com/cherifsuii</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="summary">
+      "I operate at the intersection of public works and artificial intelligence. My focus is understanding complex systems, simplifying core problems, and building tools that render that complexity visible and useful."
+    </div>
+
+    <!-- Core technical Competency -->
+    <div class="content-grid">
+      <div class="sidebar">
+        <h2>Expertise</h2>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Intelligence</h3>
+            <div class="skill-list">
+              <span class="skill-tag">Fine-Tuning (Unsloth)</span>
+              <span class="skill-tag">Prompt Engineering</span>
+              <span class="skill-tag">LangChain</span>
+              <span class="skill-tag">NLP</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Execution</h3>
+            <div class="skill-list">
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">React / Node.js</span>
+              <span class="skill-tag">UI/UX (Figma)</span>
+              <span class="skill-tag">SaaS Strategy</span>
+              <span class="skill-tag">LaTeX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="content-grid">
+      <div class="sidebar">
+        <h2>Experience</h2>
+      </div>
+      <div>
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">IT Manager</div>
+            <div class="item-date">2024 — Present</div>
+          </div>
+          <div class="item-sub">LTP Club | Algiers</div>
+          <ul class="item-desc">
+            <li>Serving as the technical director and team lead ("Chef") organizing technical alignment.</li>
+            <li>Managed digital presence and member onboarding operations during open-door initiatives.</li>
+            <li>Bridging heavy civil engineering club activities with modern tech frameworks.</li>
+          </ul>
+        </div>
+
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">Venture Builder & Freelancer</div>
+            <div class="item-date">2023 — Present</div>
+          </div>
+          <div class="item-sub">CherifTasDev | Remote</div>
+          <ul class="item-desc">
+            <li>Consulting and delivery of conversion-focused landing pages, structural branding, and logistics software.</li>
+            <li>Built <a href="https://logisco.vercel.app/">Logisco</a> (logistics dashboard framework) and specialty platforms for dental aesthetics alignment.</li>
+            <li>Prioritize fast-loading client solutions coupled with branding clarity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ventures & Products -->
+    <div class="content-grid">
+      <div class="sidebar">
+        <h2>Ventures & Products</h2>
+      </div>
+      <div>
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">TaSCAD</div>
+            <div class="item-date">In-Development</div>
+          </div>
+          <div class="item-sub"><a href="https://tascad.vercel.app/">Venture Product</a></div>
+          <ul class="item-desc">
+            <li>Dynamic web-based CAD system tailored for civil engineering workflows.</li>
+            <li>Integrating AI-assisted vector generation to simplify structural design translation.</li>
+            <li>Deployed GenCAD TAS API (Hugging Face space) for image/sketch-based layout parsing.</li>
+          </ul>
+        </div>
+
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">ENSTP AI Academic Advisor</div>
+            <div class="item-date">Research</div>
+          </div>
+          <div class="item-sub">Hugging Face Deployment</div>
+          <ul class="item-desc">
+            <li>Developed a custom NLP assistant fine-tuned on Unsloth for local academic specifications.</li>
+            <li>Guiding students through DIB (Infrastructure) and DMS (Materials) pathways contextually.</li>
+          </ul>
+        </div>
+
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">ENSTP Study Platform</div>
+            <div class="item-date">Active</div>
+          </div>
+          <div class="item-sub">Academic Tool</div>
+          <ul class="item-desc">
+            <li>Platform aggregating academic resources used by 200+ students monthly to solve structured referencing needs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="content-grid">
+      <div class="sidebar">
+        <h2>Education</h2>
+      </div>
+      <div>
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">Civil Engineering (DIB Focus)</div>
+            <div class="item-date">2023 — Present</div>
+          </div>
+          <div class="item-sub">École Nationale Supérieure des Travaux Publics (ENSTP)</div>
+        </div>
+
+        <div class="section-item">
+          <div class="item-header">
+            <div class="item-title">Computer Science</div>
+            <div class="item-date">2022 — 2023</div>
+          </div>
+          <div class="item-sub">Djilali Bounaama University</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="content-grid">
+      <div class="sidebar">
+        <h2>Certifications</h2>
+      </div>
+      <div>
+        <div class="grid-2col">
+          <div class="cert-item"><strong>Google Gemini Certified</strong> AI / AGI foundations</div>
+          <div class="cert-item"><strong>GSDC Cyber Security</strong> Fundamentals</div>
+          <div class="cert-item"><strong>Injaz El Djazair</strong> 1-Year Startup Program</div>
+          <div class="cert-item"><strong>HP AI for Beginners</strong> AI deployment</div>
+          <div class="cert-item"><strong>OPSWAT ICIP</strong> Critical Infrastructure</div>
+          <div class="cert-item"><strong>University of Michigan</strong> Problem Solving</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="content-grid" style="margin-bottom: 0;">
+      <div class="sidebar">
+        <h2>Languages</h2>
+      </div>
+      <div>
+        <div style="font-size: 0.813rem; display: flex; gap: 1rem;">
+          <span><strong>Arabic:</strong> Native</span>
+          <span><strong>English:</strong> B2</span>
+          <span><strong>French:</strong> B1</span>
+          <span><strong>German:</strong> A1</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
